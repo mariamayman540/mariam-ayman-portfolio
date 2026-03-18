@@ -84,7 +84,7 @@
   }
 
   // ========== ACTIVE NAVIGATION HIGHLIGHT ==========
-  const sections = document.querySelectorAll('section');
+  const sections = document.querySelectorAll('section, #cta-section');
   const navLinks = document.querySelectorAll('.nav-links a');
 
   window.addEventListener('scroll', () => {
@@ -99,7 +99,8 @@
 
     navLinks.forEach(link => {
       link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
+      if (link.getAttribute('href') === `#${current}` || 
+          (current === 'cta-section' && link.getAttribute('href') === '#cta-section')) {
         link.classList.add('active');
       }
     });

@@ -336,7 +336,7 @@ section {
   font-size: 1.2rem;
 }
 
-/* ========== PROJECTS ========== */
+/* ========== PROJECTS / CASE STUDIES ========== */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -371,6 +371,8 @@ section {
 .project-content {
   padding: 1.8rem 1.5rem 1.5rem;
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .project-title {
   font-weight: 700;
@@ -381,9 +383,10 @@ section {
 }
 .project-desc {
   color: var(--text-soft);
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.5rem;
   font-size: 0.95rem;
   line-height: 1.6;
+  flex: 1;
 }
 .project-stats {
   display: flex;
@@ -399,28 +402,47 @@ section {
   font-size: 0.8rem;
   font-weight: 600;
 }
-.github-link {
+
+/* ========== PROJECT BUTTON STYLES ========== */
+.project-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: transparent;
-  border: 1.5px solid var(--border-light);
-  padding: 0.5rem 1.3rem;
+  background: var(--primary-soft);
+  padding: 0.75rem 1.5rem;
   border-radius: 60px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: var(--text-dark);
   transition: all 0.2s;
+  border: 1.5px solid var(--border-light);
+  cursor: pointer;
   margin-top: 0.5rem;
+  align-self: flex-start;
 }
-.github-link i {
+
+.project-button i {
   color: var(--primary);
   font-size: 1.2rem;
 }
-.github-link:hover {
-  background: var(--primary-soft);
+
+.project-button:hover {
+  background: var(--primary);
+  color: white;
   border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.project-button:hover i {
+  color: white;
+}
+
+/* Active navigation link style */
+.nav-links a.active {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 /* ========== CTA SECTION ========== */
