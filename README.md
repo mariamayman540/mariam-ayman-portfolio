@@ -35,7 +35,7 @@ This is my personal portfolio website as an **AI/ML Engineer**. I built it to sh
 - Performed data cleaning, feature engineering, and exploratory analysis on 96,478 delivered orders
 - **XGBoost achieved 92.7% accuracy** | Random Forest: 91.4%
 - Key insight: Shipping cost (37.6%), order value (34.0%), and payment installments (28.3%) are top predictors of delivery time
-- 📄 [Read Case Study](projects/delivery-prediction.html)
+- 🔗 [View Project Live](https://mariamayman540.github.io/mariamayman-AI_MLportfolio/projects/delivery-prediction.html)
 
 ### 2. High-Value Customer Prediction
 
@@ -43,7 +43,7 @@ This is my personal portfolio website as an **AI/ML Engineer**. I built it to sh
 - Engineered customer-level features including frequency, monetary value, and purchase patterns
 - **Random Forest achieved 90% accuracy** | PCA explained 100% variance (72.9% + 27.1%)
 - UK leads sales, followed by Netherlands, Ireland, and Germany
-- 📄 [Read Case Study](projects/customer-value.html)
+- 🔗 [View Project Live](https://mariamayman540.github.io/mariamayman-AI_MLportfolio/projects/customer-value.html)
 
 ### 3. Heart Disease Risk Prediction
 
@@ -51,7 +51,7 @@ This is my personal portfolio website as an **AI/ML Engineer**. I built it to sh
 - Key features: BMI, age group, sleep quality, physical health
 - **Logistic Regression achieved 91.1% accuracy** | Random Forest: 89.8%
 - Dataset split: 13,487 training / 3,372 testing
-- 📄 [Read Case Study](projects/heart-disease.html)
+- 🔗 [View Project Live](https://mariamayman540.github.io/mariamayman-AI_MLportfolio/projects/heart-disease.html)
 
 ### 4. Customer Churn Prediction
 
@@ -59,7 +59,7 @@ This is my personal portfolio website as an **AI/ML Engineer**. I built it to sh
 - Features include demographics, purchasing patterns, and engagement metrics
 - **XGBoost achieved 97% accuracy** | Precision (Churn): 95% | Recall (Churn): 86%
 - Key insight: Tenure, complaints, and inactivity are strongest churn predictors
-- 📄 [Read Case Study](projects/customer-churn.html)
+- 🔗 [View Project Live](https://mariamayman540.github.io/mariamayman-AI_MLportfolio/projects/customer-churn.html)
 
 ## 💻 Skills Highlighted
 
