@@ -1,455 +1,390 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heart Disease Risk Prediction · Mariam Ayman</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
-      /* Case Study Specific Styles */
-      .case-study {
-        padding: 4rem 0;
-      }
-
-      .case-study-header {
-        text-align: center;
-        margin-bottom: 3rem;
-      }
-
-      .case-study-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: var(--text-dark);
-        margin-bottom: 1rem;
-      }
-
-      .case-study-meta {
-        display: flex;
-        justify-content: center;
-        gap: 2rem;
-        color: var(--text-soft);
-        margin-bottom: 2rem;
-        flex-wrap: wrap;
-      }
-
-      .case-study-meta span {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .case-study-meta i {
-        color: var(--primary);
-      }
-
-      .case-study-image {
-        width: 100%;
-        height: 400px;
-        background: linear-gradient(
-          135deg,
-          var(--primary-soft),
-          var(--card-bg)
-        );
-        border-radius: 28px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 3rem;
-        border: 1px solid var(--border-light);
-        position: relative;
-        overflow: hidden;
-      }
-
-      .case-study-image i {
-        font-size: 8rem;
-        color: var(--primary);
-        opacity: 0.8;
-      }
-
-      /* Visualization Placeholder Styles */
-      .viz-container {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-        margin: 2rem 0;
-      }
-
-      .viz-card {
-        background: var(--primary-soft);
-        border-radius: 20px;
-        padding: 2rem;
-        text-align: center;
-        border: 1px solid var(--border-light);
-        transition: transform 0.3s ease;
-      }
-
-      .viz-card:hover {
-        transform: translateY(-5px);
-      }
-
-      .viz-card i {
-        font-size: 3rem;
-        color: var(--primary);
-        margin-bottom: 1rem;
-      }
-
-      .viz-card h4 {
-        font-size: 1.2rem;
-        color: var(--text-dark);
-        margin-bottom: 0.5rem;
-      }
-
-      .viz-card p {
-        color: var(--text-soft);
-        font-size: 0.9rem;
-      }
-
-      .case-study-section {
-        background: var(--card-bg);
-        border-radius: 28px;
-        padding: 2.5rem;
-        margin-bottom: 2rem;
-        border: 1px solid var(--border-light);
-        box-shadow: 0 10px 30px -10px var(--shadow-color);
-      }
-
-      .case-study-section h2 {
-        font-size: 1.8rem;
-        font-weight: 600;
-        color: var(--text-dark);
-        margin-bottom: 1.5rem;
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      .case-study-section h2 i {
-        color: var(--primary);
-        font-size: 2rem;
-      }
-
-      .case-study-section h3 {
-        font-size: 1.3rem;
-        font-weight: 600;
-        color: var(--text-dark);
-        margin: 1.5rem 0 1rem;
-      }
-
-      .case-study-section p {
-        color: var(--text-soft);
-        line-height: 1.8;
-        margin-bottom: 1rem;
-      }
-
-      .metrics-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1.5rem;
-        margin: 2rem 0;
-      }
-
-      .metric-card {
-        background: var(--primary-soft);
-        padding: 1.5rem;
-        border-radius: 20px;
-        text-align: center;
-      }
-
-      .metric-value {
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--primary);
-        margin-bottom: 0.5rem;
-      }
-
-      .metric-label {
-        color: var(--text-soft);
-        font-size: 0.95rem;
-      }
-
-      .feature-list {
-        list-style: none;
-        padding: 0;
-      }
-
-      .feature-list li {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid var(--border-light);
-      }
-
-      .feature-list li:last-child {
-        border-bottom: none;
-      }
-
-      .feature-list i {
-        color: var(--primary);
-        font-size: 1.2rem;
-        width: 24px;
-      }
-
-      .back-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        color: var(--text-soft);
-        text-decoration: none;
-        font-weight: 500;
-        margin-bottom: 2rem;
-        transition: color 0.2s;
-      }
-
-      .back-button:hover {
-        color: var(--primary);
-      }
-
-      .back-button i {
-        font-size: 1.2rem;
-      }
-
-      @media (max-width: 700px) {
+        /* Case Study Specific Styles */
+        .case-study {
+            padding: 4rem 0;
+        }
+        
+        .case-study-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
         .case-study-title {
-          font-size: 2rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
         }
-
-        .case-study-section {
-          padding: 1.5rem;
+        
+        .case-study-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: var(--text-soft);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
-
+        
+        .case-study-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .case-study-meta i {
+            color: var(--primary);
+        }
+        
+        .case-study-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary-soft), var(--card-bg));
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-study-image i {
+            font-size: 8rem;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+        
+        /* Visualization Placeholder Styles */
         .viz-container {
-          grid-template-columns: 1fr;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
         }
-      }
+        
+        .viz-card {
+            background: var(--primary-soft);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: transform 0.3s ease;
+        }
+        
+        .viz-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .viz-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .viz-card h4 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .viz-card p {
+            color: var(--text-soft);
+            font-size: 0.9rem;
+        }
+        
+        .case-study-section {
+            background: var(--card-bg);
+            border-radius: 28px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 30px -10px var(--shadow-color);
+        }
+        
+        .case-study-section h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .case-study-section h2 i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        .case-study-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .case-study-section p {
+            color: var(--text-soft);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .metric-card {
+            background: var(--primary-soft);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            color: var(--text-soft);
+            font-size: 0.95rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 24px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-soft);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+        
+        .back-button:hover {
+            color: var(--primary);
+        }
+        
+        .back-button i {
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 700px) {
+            .case-study-title {
+                font-size: 2rem;
+            }
+            
+            .case-study-section {
+                padding: 1.5rem;
+            }
+            
+            .viz-container {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
-  </head>
-  <body class="light-mode">
+</head>
+<body class="light-mode">
     <!-- Navigation -->
     <nav class="navbar">
-      <div class="container nav-container">
-        <div class="logo">Mariam<span>.</span></div>
-        <div class="nav-links">
-          <a href="../index.html#home">Home</a>
-          <a href="../index.html#about">About</a>
-          <a href="../index.html#skills">Skills</a>
-          <a href="../index.html#projects">Projects</a>
-          <a href="../index.html#cta-section">Contact</a>
-          <div class="theme-toggle" id="themeToggle">
-            <i class="fas fa-sun"></i>
-            <span>Light</span>
-          </div>
+        <div class="container nav-container">
+            <div class="logo">Mariam<span>.</span></div>
+            <div class="nav-links">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#about">About</a>
+                <a href="../index.html#skills">Skills</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#cta-section">Contact</a>
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-sun"></i>
+                    <span>Light</span>
+                </div>
+            </div>
         </div>
-      </div>
     </nav>
 
     <!-- Case Study Content -->
     <section class="case-study">
-      <div class="container">
-        <a href="../index.html#projects" class="back-button">
-          <i class="fas fa-arrow-left"></i> Back to Projects
-        </a>
-
-        <div class="case-study-header">
-          <h1 class="case-study-title">Heart Disease Risk Prediction</h1>
-          <div class="case-study-meta">
-            <span><i class="fas fa-calendar"></i> February 2026</span>
-            <span><i class="fas fa-heartbeat"></i> Healthcare Analytics</span>
-            <span><i class="fas fa-database"></i> 16,859 records</span>
-          </div>
-        </div>
-
-        <!-- Main Visualization/Diagram -->
-        <div class="case-study-image">
-          <i class="fas fa-heart-pulse"></i>
-        </div>
-
-        <!-- Overview Section -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-info-circle"></i> Overview</h2>
-          <p>
-            This project aims to predict heart disease risk using real health
-            data. The project included data cleaning, variable transformation,
-            exploratory analysis, and building machine learning models for
-            patient classification.
-          </p>
-
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <div class="metric-value">91.1%</div>
-              <div class="metric-label">Logistic Regression</div>
+        <div class="container">
+            <a href="../index.html#projects" class="back-button">
+                <i class="fas fa-arrow-left"></i> Back to Projects
+            </a>
+            
+            <div class="case-study-header">
+                <h1 class="case-study-title">Heart Disease Risk Prediction</h1>
+                <div class="case-study-meta">
+                    <span><i class="fas fa-heartbeat"></i> Healthcare Analytics</span>
+                    <span><i class="fas fa-database"></i> 16,859 records</span>
+                </div>
             </div>
-            <div class="metric-card">
-              <div class="metric-value">89.8%</div>
-              <div class="metric-label">Random Forest</div>
+            
+            <!-- Main Visualization/Diagram -->
+            <div class="case-study-image">
+                <i class="fas fa-heart-pulse"></i>
             </div>
-            <div class="metric-card">
-              <div class="metric-value">16,859</div>
-              <div class="metric-label">Total Records</div>
+            
+            <!-- Overview Section -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-info-circle"></i> Overview</h2>
+                <p>This project aims to predict heart disease risk using real health data. The project included data cleaning, variable transformation, exploratory analysis, and building machine learning models for patient classification.</p>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">91.1%</div>
+                        <div class="metric-label">Logistic Regression</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">89.8%</div>
+                        <div class="metric-label">Random Forest</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">16,859</div>
+                        <div class="metric-label">Total Records</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">17</div>
+                        <div class="metric-label">Features</div>
+                    </div>
+                </div>
             </div>
-            <div class="metric-card">
-              <div class="metric-value">17</div>
-              <div class="metric-label">Features</div>
+            
+            <!-- Data Overview -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-database"></i> Dataset Overview</h2>
+                <p>The dataset contains 16,859 records with 17 features including BMI, smoking status, physical and mental health, physical activity, sleep patterns, and chronic diseases.</p>
+                
+                <div class="viz-container">
+                    <div class="viz-card">
+                        <i class="fas fa-users"></i>
+                        <h4>Class Distribution</h4>
+                        <p>15,205 without heart disease<br>1,654 with heart disease</p>
+                    </div>
+                    <div class="viz-card">
+                        <i class="fas fa-scale-balanced"></i>
+                        <h4>Data Split</h4>
+                        <p>Training: 13,487<br>Testing: 3,372</p>
+                    </div>
+                </div>
             </div>
-          </div>
+            
+            <!-- Problem Statement -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-exclamation-triangle"></i> Problem Statement</h2>
+                <p>Early prediction of heart disease risk can save lives through preventive interventions. The goal was to build accurate classification models to identify patients at risk based on health indicators and lifestyle factors.</p>
+                
+                <h3>Key Questions:</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-question-circle"></i> What health factors are most predictive of heart disease?</li>
+                    <li><i class="fas fa-question-circle"></i> Can we achieve high accuracy with different ML algorithms?</li>
+                    <li><i class="fas fa-question-circle"></i> How can these insights improve preventive healthcare?</li>
+                </ul>
+            </div>
+            
+            <!-- Exploratory Insights -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-magnifying-glass-chart"></i> Exploratory Insights</h2>
+                
+                <h3>Key Factors Identified:</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-calendar"></i> <strong>Age Group:</strong> Strong correlation with heart disease risk</li>
+                    <li><i class="fas fa-weight-scale"></i> <strong>BMI:</strong> Higher BMI increases risk</li>
+                    <li><i class="fas fa-bed"></i> <strong>Sleep Quality:</strong> Poor sleep patterns linked to higher risk</li>
+                    <li><i class="fas fa-heart"></i> <strong>Physical Health:</strong> Days of poor physical health matter</li>
+                </ul>
+            </div>
+            
+            <!-- Model Performance -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-chart-bar"></i> Model Performance</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">91.1%</div>
+                        <div class="metric-label">Logistic Regression</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">89.8%</div>
+                        <div class="metric-label">Random Forest</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">84.4%</div>
+                        <div class="metric-label">Decision Tree</div>
+                    </div>
+                </div>
+                
+                <h3>Feature Importance (Top Factors):</h3>
+                <ul class="feature-list">
+                    <li><i class="fas fa-weight-scale"></i> BMI (Body Mass Index)</li>
+                    <li><i class="fas fa-calendar"></i> Age Group</li>
+                    <li><i class="fas fa-bed"></i> Sleep Quality</li>
+                    <li><i class="fas fa-heart"></i> Physical Health Days</li>
+                    <li><i class="fas fa-brain"></i> Mental Health Days</li>
+                </ul>
+            </div>
+            
+            <!-- Business Impact -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-bullseye"></i> Business Impact</h2>
+                <ul class="feature-list">
+                    <li><i class="fas fa-hospital"></i> <strong>Early Intervention:</strong> Identify at-risk patients before symptoms appear</li>
+                    <li><i class="fas fa-clipboard-list"></i> <strong>Preventive Recommendations:</strong> Personalized lifestyle suggestions</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>Healthcare Optimization:</strong> Better resource allocation for high-risk patients</li>
+                </ul>
+            </div>
+            
+            <!-- Conclusion -->
+            <div class="case-study-section">
+                <h2><i class="fas fa-check-circle"></i> Conclusion</h2>
+                <p>The results highlight the importance of health indicators and lifestyle patterns in early heart disease prediction, enabling preventive recommendations and improved healthcare outcomes.</p>
+            </div>
         </div>
-
-        <!-- Data Overview -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-database"></i> Dataset Overview</h2>
-          <p>
-            The dataset contains 16,859 records with 17 features including BMI,
-            smoking status, physical and mental health, physical activity, sleep
-            patterns, and chronic diseases.
-          </p>
-
-          <div class="viz-container">
-            <div class="viz-card">
-              <i class="fas fa-users"></i>
-              <h4>Class Distribution</h4>
-              <p>15,205 without heart disease<br />1,654 with heart disease</p>
-            </div>
-            <div class="viz-card">
-              <i class="fas fa-scale-balanced"></i>
-              <h4>Data Split</h4>
-              <p>Training: 13,487<br />Testing: 3,372</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Problem Statement -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-exclamation-triangle"></i> Problem Statement</h2>
-          <p>
-            Early prediction of heart disease risk can save lives through
-            preventive interventions. The goal was to build accurate
-            classification models to identify patients at risk based on health
-            indicators and lifestyle factors.
-          </p>
-
-          <h3>Key Questions:</h3>
-          <ul class="feature-list">
-            <li>
-              <i class="fas fa-question-circle"></i> What health factors are
-              most predictive of heart disease?
-            </li>
-            <li>
-              <i class="fas fa-question-circle"></i> Can we achieve high
-              accuracy with different ML algorithms?
-            </li>
-            <li>
-              <i class="fas fa-question-circle"></i> How can these insights
-              improve preventive healthcare?
-            </li>
-          </ul>
-        </div>
-
-        <!-- Exploratory Insights -->
-        <div class="case-study-section">
-          <h2>
-            <i class="fas fa-magnifying-glass-chart"></i> Exploratory Insights
-          </h2>
-
-          <h3>Key Factors Identified:</h3>
-          <ul class="feature-list">
-            <li>
-              <i class="fas fa-calendar"></i> <strong>Age Group:</strong> Strong
-              correlation with heart disease risk
-            </li>
-            <li>
-              <i class="fas fa-weight-scale"></i> <strong>BMI:</strong> Higher
-              BMI increases risk
-            </li>
-            <li>
-              <i class="fas fa-bed"></i> <strong>Sleep Quality:</strong> Poor
-              sleep patterns linked to higher risk
-            </li>
-            <li>
-              <i class="fas fa-heart"></i>
-              <strong>Physical Health:</strong> Days of poor physical health
-              matter
-            </li>
-          </ul>
-        </div>
-
-        <!-- Model Performance -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-chart-bar"></i> Model Performance</h2>
-
-          <div class="metrics-grid">
-            <div class="metric-card">
-              <div class="metric-value">91.1%</div>
-              <div class="metric-label">Logistic Regression</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-value">89.8%</div>
-              <div class="metric-label">Random Forest</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-value">84.4%</div>
-              <div class="metric-label">Decision Tree</div>
-            </div>
-          </div>
-
-          <h3>Feature Importance (Top Factors):</h3>
-          <ul class="feature-list">
-            <li><i class="fas fa-weight-scale"></i> BMI (Body Mass Index)</li>
-            <li><i class="fas fa-calendar"></i> Age Group</li>
-            <li><i class="fas fa-bed"></i> Sleep Quality</li>
-            <li><i class="fas fa-heart"></i> Physical Health Days</li>
-            <li><i class="fas fa-brain"></i> Mental Health Days</li>
-          </ul>
-        </div>
-
-        <!-- Business Impact -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-bullseye"></i> Business Impact</h2>
-          <ul class="feature-list">
-            <li>
-              <i class="fas fa-hospital"></i>
-              <strong>Early Intervention:</strong> Identify at-risk patients
-              before symptoms appear
-            </li>
-            <li>
-              <i class="fas fa-clipboard-list"></i>
-              <strong>Preventive Recommendations:</strong> Personalized
-              lifestyle suggestions
-            </li>
-            <li>
-              <i class="fas fa-chart-line"></i>
-              <strong>Healthcare Optimization:</strong> Better resource
-              allocation for high-risk patients
-            </li>
-          </ul>
-        </div>
-
-        <!-- Conclusion -->
-        <div class="case-study-section">
-          <h2><i class="fas fa-check-circle"></i> Conclusion</h2>
-          <p>
-            The results highlight the importance of health indicators and
-            lifestyle patterns in early heart disease prediction, enabling
-            preventive recommendations and improved healthcare outcomes.
-          </p>
-        </div>
-      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-      <div class="container">© 2026 Mariam Ayman — AI/ML Engineer</div>
+        <div class="container">© 2026 Mariam Ayman — AI/ML Engineer</div>
     </footer>
 
     <script src="../script.js"></script>
-  </body>
+</body>
 </html>
